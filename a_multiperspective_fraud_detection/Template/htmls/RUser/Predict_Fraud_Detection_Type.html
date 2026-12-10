@@ -60,15 +60,15 @@
       <div class="form-grid-3">
         <div class="form-group">
           <label class="form-label" for="Order_ID">Order ID / Flow Signature</label>
-          <input class="form-control" type="text" id="Order_ID" name="Order_ID" placeholder="e.g. 10.42.0.211-10.42.0.1-31065-53-17" required>
+          <input class="form-control" type="text" id="Order_ID" name="Order_ID" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="PDate">Purchase Date (PDate)</label>
-          <input class="form-control" type="text" id="PDate" name="PDate" placeholder="e.g. 04-30-22" required>
+          <input class="form-control" type="text" id="PDate" name="PDate" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="Status">Order Status</label>
-          <input class="form-control" type="text" id="Status" name="Status" list="statusList" placeholder="e.g. Shipped" required>
+          <input class="form-control" type="text" id="Status" name="Status" list="statusList" required>
           <datalist id="statusList">
             <option value="Shipped">
             <option value="Shipped - Delivered to Buyer">
@@ -78,7 +78,7 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="Fulfilment">Fulfilment</label>
-          <input class="form-control" type="text" id="Fulfilment" name="Fulfilment" list="fulfilmentList" placeholder="Amazon or Merchant" required>
+          <input class="form-control" type="text" id="Fulfilment" name="Fulfilment" list="fulfilmentList" required>
           <datalist id="fulfilmentList">
             <option value="Amazon">
             <option value="Merchant">
@@ -86,11 +86,11 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="Sales_Channel">Sales Channel</label>
-          <input class="form-control" type="text" id="Sales_Channel" name="Sales_Channel" placeholder="e.g. Amazon.in" required>
+          <input class="form-control" type="text" id="Sales_Channel" name="Sales_Channel" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="ship_service_level">Ship Service Level</label>
-          <input class="form-control" type="text" id="ship_service_level" name="ship_service_level" list="serviceLevelList" placeholder="Standard or Expedited" required>
+          <input class="form-control" type="text" id="ship_service_level" name="ship_service_level" list="serviceLevelList" required>
           <datalist id="serviceLevelList">
             <option value="Standard">
             <option value="Expedited">
@@ -104,27 +104,27 @@
       <div class="form-grid-3">
         <div class="form-group">
           <label class="form-label" for="Style">Style</label>
-          <input class="form-control" type="text" id="Style" name="Style" placeholder="e.g. JNE3371" required>
+          <input class="form-control" type="text" id="Style" name="Style" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="SKU">SKU</label>
-          <input class="form-control" type="text" id="SKU" name="SKU" placeholder="e.g. JNE3371-KR-XL" required>
+          <input class="form-control" type="text" id="SKU" name="SKU" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="Category">Category</label>
-          <input class="form-control" type="text" id="Category" name="Category" placeholder="e.g. kurta, Set, Top" required>
+          <input class="form-control" type="text" id="Category" name="Category" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="PSize">Size (PSize)</label>
-          <input class="form-control" type="text" id="PSize" name="PSize" placeholder="e.g. S, M, L, XL" required>
+          <input class="form-control" type="text" id="PSize" name="PSize" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="ASIN">ASIN</label>
-          <input class="form-control" type="text" id="ASIN" name="ASIN" placeholder="e.g. B07WV4JV4D" required>
+          <input class="form-control" type="text" id="ASIN" name="ASIN" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="Qty">Quantity (Qty)</label>
-          <input class="form-control" type="number" min="0" id="Qty" name="Qty" placeholder="e.g. 1" required>
+          <input class="form-control" type="number" min="0" id="Qty" name="Qty" required>
         </div>
       </div>
     </div>
@@ -134,15 +134,15 @@
       <div class="form-grid-3">
         <div class="form-group">
           <label class="form-label" for="currency">Currency</label>
-          <input class="form-control" type="text" id="currency" name="currency" placeholder="e.g. INR" required>
+          <input class="form-control" type="text" id="currency" name="currency" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="Amount">Amount</label>
-          <input class="form-control" type="number" step="0.01" min="0" id="Amount" name="Amount" placeholder="e.g. 329.00" required>
+          <input class="form-control" type="number" step="0.01" min="0" id="Amount" name="Amount" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="payment_by">Payment Method</label>
-          <input class="form-control" type="text" id="payment_by" name="payment_by" list="paymentList" placeholder="e.g. Credit Card, Debit card, UPI" required>
+          <input class="form-control" type="text" id="payment_by" name="payment_by" list="paymentList" required>
           <datalist id="paymentList">
             <option value="Credit Card">
             <option value="Debit card">
@@ -159,19 +159,19 @@
       <div class="form-grid-4">
         <div class="form-group">
           <label class="form-label" for="ship_city">Shipping City</label>
-          <input class="form-control" type="text" id="ship_city" name="ship_city" placeholder="e.g. NAVI MUMBAI" required>
+          <input class="form-control" type="text" id="ship_city" name="ship_city" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="ship_state">Shipping State</label>
-          <input class="form-control" type="text" id="ship_state" name="ship_state" placeholder="e.g. MAHARASHTRA" required>
+          <input class="form-control" type="text" id="ship_state" name="ship_state" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="ship_postal_code">Postal Code</label>
-          <input class="form-control" type="text" id="ship_postal_code" name="ship_postal_code" placeholder="e.g. 410210" required>
+          <input class="form-control" type="text" id="ship_postal_code" name="ship_postal_code" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="ship_country">Country</label>
-          <input class="form-control" type="text" id="ship_country" name="ship_country" placeholder="e.g. IN" required>
+          <input class="form-control" type="text" id="ship_country" name="ship_country" required>
         </div>
       </div>
     </div>
