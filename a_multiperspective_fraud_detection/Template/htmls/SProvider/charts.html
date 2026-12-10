@@ -1,0 +1,60 @@
+{% extends 'SProvider/Header.html' %}
+{% block title %}Fraud Ratio Charts | Service Provider{% endblock %}
+{% block researchblock %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h1 class="card-title">Fraud Status Ratio Chart</h1>
+      <p class="card-subtitle">Interactive visualization of fraud vs. non-fraud transaction ratios</p>
+    </div>
+    <div class="pill-tabs">
+      <a href="{% url 'charts' 'pie' %}" class="btn btn-sm {% if chart_type == 'pie' %}btn-primary{% else %}btn-secondary{% endif %}">Pie Chart</a>
+      <a href="{% url 'charts' 'line' %}" class="btn btn-sm {% if chart_type == 'line' %}btn-primary{% else %}btn-secondary{% endif %}">Line Chart</a>
+      <a href="{% url 'charts' 'spline' %}" class="btn btn-sm {% if chart_type == 'spline' %}btn-primary{% else %}btn-secondary{% endif %}">Spline Chart</a>
+    </div>
+  </div>
+
+  {% if form %}
+  <div id="chartContainer" class="chart-box"></div>
+  {% else %}
+  <div class="alert-box alert-info">
+    <span>No fraud ratio data available yet. Visit <strong>Fraud Ratio</strong> after running predictions to populate this chart.</span>
+    <a href="{% url 'View_Fraud_Detection_Ratio' %}" class="btn btn-primary btn-sm">Compute Fraud Ratio</a>
+  </div>
+  {% endif %}
+</section>
+
+{% if form %}
+<script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+<script>
+window.onload = function () {
+  var chart = new CanvasJS.Chart("chartContainer", {
+    animationEnabled: true,
+    theme: "dark2",
+    backgroundColor: "transparent",
+    title: { text: "E-Commerce Transaction Fraud Ratio" },
+    data: [{
+      {% if chart_type == "line" %}
+        type: "line",
+      {% elif chart_type == "pie" %}
+        type: "pie",
+      {% elif chart_type == "spline" %}
+        type: "spline",
+      {% else %}
+        type: "column",
+      {% endif %}
+      startAngle: 240,
+      yValueFormatString: "##0.00\"%\"",
+      indexLabel: "{label} ({y})",
+      dataPoints: [
+        {% for o in form %}
+          { y: {{ o.dcount }}, label: "{{ o.names|escapejs }}" },
+        {% endfor %}
+      ]
+    }]
+  });
+  chart.render();
+};
+</script>
+{% endif %}
+{% endblock %}

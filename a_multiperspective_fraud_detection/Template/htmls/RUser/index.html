@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Multi-Perspective Fraud Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'app.css' %}?v=neon2">
+</head>
+<body class="app-body neon-home">
+  <nav class="app-navbar">
+    <div class="app-navbar-inner">
+      <a href="{% url 'index' %}" class="app-brand">
+        <span class="app-brand-badge">FD</span>
+        <span>Multi-Perspective Fraud Detection</span>
+      </a>
+      <div class="app-nav-links">
+        <a href="{% url 'index' %}" class="active">Home</a>
+        <a href="{% url 'login' %}">Remote User Login</a>
+        <a href="{% url 'Register1' %}">Register</a>
+        <a href="{% url 'serviceproviderlogin' %}">Service Provider</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <section class="card hero-card">
+      <div class="hero-banner">
+        <img src="{% static 'Banner.jpg' %}" alt="E-Commerce Fraud Detection Banner">
+        <div class="hero-overlay">
+          <span class="hero-eyebrow">Fraud Detection &bull; Petri Net &bull; Machine Learning</span>
+          <h1 class="hero-title">A Multi-Perspective Fraud Detection Method for Multi-Participant E-Commerce Transactions</h1>
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <div>
+          <h2 style="margin-top:0; font-size:1.25rem;">About the System</h2>
+          <p style="color: var(--text-muted); margin-bottom: 0;">
+            Detection and prevention of fraudulent transactions in e-commerce platforms are critical to transaction security.
+            This system integrates machine learning models and multi-perspective transaction attributes—covering order status,
+            merchant fulfilment, payment channel, and shipping details—to identify fraudulent e-commerce behaviors.
+          </p>
+          <div class="hero-actions">
+            <a href="{% url 'login' %}" class="btn btn-neon-primary">Remote User Login</a>
+            <a href="{% url 'Register1' %}" class="btn btn-neon-pink">Create Account</a>
+            <a href="{% url 'serviceproviderlogin' %}" class="btn btn-neon-purple">Service Provider Portal</a>
+          </div>
+        </div>
+        <div>
+          <img src="{% static 'img1.jpg' %}" alt="Transaction Security Overview">
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-tag">Perspective 1</span>
+        <h3>Order &amp; Fulfilment</h3>
+        <p>Monitors order status, merchant vs. platform fulfilment, and sales channel patterns.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag">Perspective 2</span>
+        <h3>Product &amp; Quantity</h3>
+        <p>Tracks style, SKU, category, ASIN, and order quantity anomalies across transactions.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag">Perspective 3</span>
+        <h3>Payment &amp; Logistics</h3>
+        <p>Evaluates payment method, transaction amount, currency, and shipping destination.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag">ML Ensemble</span>
+        <h3>Multi-Model Classification</h3>
+        <p>Compares Naive Bayes, SVM, Logistic Regression, Decision Tree, and Extra Tree models.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    Multi-Perspective Fraud Detection Method for Multi-Participant E-Commerce Transactions
+  </footer>
+</body>
+</html>

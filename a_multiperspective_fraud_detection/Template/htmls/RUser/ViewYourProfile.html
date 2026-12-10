@@ -1,0 +1,73 @@
+{% extends 'RUser/Header.html' %}
+{% block title %}My Profile | Fraud Detection{% endblock %}
+{% block userblock %}
+<div class="profile-layout">
+  <!-- Left Identity Sidebar -->
+  <aside class="profile-sidebar">
+    <div class="profile-avatar-lg">{{ object.username|slice:":1"|upper }}</div>
+    <h1 class="profile-name">{{ object.username }}</h1>
+    <span class="profile-role-badge">// REMOTE ANALYST</span>
+
+    <div class="profile-quick-meta">
+      <div><span>Status</span><strong style="color: #34d399;">Active</strong></div>
+      <div><span>Location</span><strong>{{ object.city }}, {{ object.country }}</strong></div>
+      <div><span>Phone</span><strong>{{ object.phoneno }}</strong></div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px;">
+      <a href="{% url 'Predict_Fraud_Detection_Type' %}" class="btn btn-primary btn-block">Launch Fraud Scanner</a>
+      <a href="{% url 'index' %}" class="btn btn-secondary btn-block">Sign Out</a>
+    </div>
+  </aside>
+
+  <!-- Right Structured Account Details -->
+  <section class="profile-details-card">
+    <div class="card-header" style="margin-bottom: 20px; padding-bottom: 16px;">
+      <div>
+        <h2 class="card-title" style="font-size: 1.35rem;">Account Profile</h2>
+        <p class="card-subtitle">Verified identity and contact details registered in the system</p>
+      </div>
+    </div>
+
+    <h3 class="profile-section-heading">Identity &amp; Contact</h3>
+    <div class="profile-detail-list">
+      <div class="profile-detail-row">
+        <span class="profile-detail-key">Username</span>
+        <span class="profile-detail-val">{{ object.username }}</span>
+      </div>
+      <div class="profile-detail-row">
+        <span class="profile-detail-key">Email Address</span>
+        <span class="profile-detail-val">{{ object.email }}</span>
+      </div>
+      <div class="profile-detail-row">
+        <span class="profile-detail-key">Mobile Number</span>
+        <span class="profile-detail-val">{{ object.phoneno }}</span>
+      </div>
+      <div class="profile-detail-row">
+        <span class="profile-detail-key">Gender</span>
+        <span class="profile-detail-val">{{ object.gender }}</span>
+      </div>
+    </div>
+
+    <h3 class="profile-section-heading">Registered Location</h3>
+    <div class="profile-detail-list">
+      <div class="profile-detail-row">
+        <span class="profile-detail-key">Street Address</span>
+        <span class="profile-detail-val">{{ object.address }}</span>
+      </div>
+      <div class="profile-detail-row">
+        <span class="profile-detail-key">City</span>
+        <span class="profile-detail-val">{{ object.city }}</span>
+      </div>
+      <div class="profile-detail-row">
+        <span class="profile-detail-key">State</span>
+        <span class="profile-detail-val">{{ object.state }}</span>
+      </div>
+      <div class="profile-detail-row">
+        <span class="profile-detail-key">Country</span>
+        <span class="profile-detail-val">{{ object.country }}</span>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

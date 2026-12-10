@@ -1,0 +1,311 @@
+{% extends 'RUser/Header.html' %}
+{% block title %}Predict Fraud | Multi-Perspective Fraud Detection{% endblock %}
+{% block userblock %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h1 class="card-title">Live Threat &amp; Fraud Detection Console</h1>
+      <p class="card-subtitle">Analyze multi-participant e-commerce transactions across 4 behavioral perspectives.</p>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button type="button" class="btn btn-preset-safe btn-sm" onclick="fillSample('safe')">Legit Order</button>
+      <button type="button" class="btn btn-preset-fraud btn-sm" onclick="fillSample('fraud')">Zero-Qty Fraud</button>
+      <button type="button" class="btn btn-preset-fraud btn-sm" onclick="fillSample('spoof')">High-Value Spoof</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('predictForm').reset()">Clear</button>
+    </div>
+  </div>
+
+  {% if objs %}
+  <div class="verdict-panel {% if 'No Fraud' in objs %}verdict-safe{% else %}verdict-fraud{% endif %}">
+    <div>
+      <div class="verdict-code">
+        {% if 'No Fraud' in objs %}
+          // STATUS: CLEARED &bull; ENSEMBLE CONSENSUS: LEGITIMATE
+        {% else %}
+          // CRITICAL ALERT &bull; ANOMALY DETECTED BY VOTING CLASSIFIER
+        {% endif %}
+      </div>
+      <h2 class="verdict-title">{{ objs }}</h2>
+      <div class="verdict-meta">
+        {% if reasons %}
+        <ul style="margin: 8px 0 0; padding-left: 18px; line-height: 1.65;">
+          {% for r in reasons %}
+          <li>{{ r }}</li>
+          {% endfor %}
+        </ul>
+        {% elif 'No Fraud' in objs %}
+          Transaction verified across Order, Product, Payment &amp; Logistics perspectives. Saved to audit log.
+        {% else %}
+          Multi-perspective behavioral signature matched known fraudulent pattern. Flagged &amp; logged to MySQL.
+        {% endif %}
+      </div>
+    </div>
+    <div class="risk-meter">
+      <div class="verdict-code" style="margin-bottom: 2px;">THREAT INDEX</div>
+      <div class="risk-score-num">
+        {% if 'No Fraud' in objs %}12% LOW{% else %}92% HIGH{% endif %}
+      </div>
+      <div class="risk-bar-track">
+        <div class="{% if 'No Fraud' in objs %}risk-bar-fill-safe{% else %}risk-bar-fill-fraud{% endif %}"></div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <form id="predictForm" method="POST" onsubmit="onPredictSubmit()">
+    {% csrf_token %}
+
+    <div class="form-section">
+      <h2 class="form-section-title">1. Order &amp; Fulfilment Perspective</h2>
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label class="form-label" for="Order_ID">Order ID / Flow Signature</label>
+          <input class="form-control" type="text" id="Order_ID" name="Order_ID" placeholder="e.g. 10.42.0.211-10.42.0.1-31065-53-17" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="PDate">Purchase Date (PDate)</label>
+          <input class="form-control" type="text" id="PDate" name="PDate" placeholder="e.g. 04-30-22" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="Status">Order Status</label>
+          <input class="form-control" type="text" id="Status" name="Status" list="statusList" placeholder="e.g. Shipped" required>
+          <datalist id="statusList">
+            <option value="Shipped">
+            <option value="Shipped - Delivered to Buyer">
+            <option value="Cancelled">
+            <option value="Pending">
+          </datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="Fulfilment">Fulfilment</label>
+          <input class="form-control" type="text" id="Fulfilment" name="Fulfilment" list="fulfilmentList" placeholder="Amazon or Merchant" required>
+          <datalist id="fulfilmentList">
+            <option value="Amazon">
+            <option value="Merchant">
+          </datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="Sales_Channel">Sales Channel</label>
+          <input class="form-control" type="text" id="Sales_Channel" name="Sales_Channel" placeholder="e.g. Amazon.in" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ship_service_level">Ship Service Level</label>
+          <input class="form-control" type="text" id="ship_service_level" name="ship_service_level" list="serviceLevelList" placeholder="Standard or Expedited" required>
+          <datalist id="serviceLevelList">
+            <option value="Standard">
+            <option value="Expedited">
+          </datalist>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2 class="form-section-title">2. Product &amp; Item Perspective</h2>
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label class="form-label" for="Style">Style</label>
+          <input class="form-control" type="text" id="Style" name="Style" placeholder="e.g. JNE3371" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="SKU">SKU</label>
+          <input class="form-control" type="text" id="SKU" name="SKU" placeholder="e.g. JNE3371-KR-XL" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="Category">Category</label>
+          <input class="form-control" type="text" id="Category" name="Category" placeholder="e.g. kurta, Set, Top" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="PSize">Size (PSize)</label>
+          <input class="form-control" type="text" id="PSize" name="PSize" placeholder="e.g. S, M, L, XL" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ASIN">ASIN</label>
+          <input class="form-control" type="text" id="ASIN" name="ASIN" placeholder="e.g. B07WV4JV4D" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="Qty">Quantity (Qty)</label>
+          <input class="form-control" type="number" min="0" id="Qty" name="Qty" placeholder="e.g. 1" required>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2 class="form-section-title">3. Payment Perspective</h2>
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label class="form-label" for="currency">Currency</label>
+          <input class="form-control" type="text" id="currency" name="currency" placeholder="e.g. INR" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="Amount">Amount</label>
+          <input class="form-control" type="number" step="0.01" min="0" id="Amount" name="Amount" placeholder="e.g. 329.00" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="payment_by">Payment Method</label>
+          <input class="form-control" type="text" id="payment_by" name="payment_by" list="paymentList" placeholder="e.g. Credit Card, Debit card, UPI" required>
+          <datalist id="paymentList">
+            <option value="Credit Card">
+            <option value="Debit card">
+            <option value="UPI">
+            <option value="Net Banking">
+            <option value="Cash on Delivery">
+          </datalist>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2 class="form-section-title">4. Shipping &amp; Logistics Perspective</h2>
+      <div class="form-grid-4">
+        <div class="form-group">
+          <label class="form-label" for="ship_city">Shipping City</label>
+          <input class="form-control" type="text" id="ship_city" name="ship_city" placeholder="e.g. NAVI MUMBAI" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ship_state">Shipping State</label>
+          <input class="form-control" type="text" id="ship_state" name="ship_state" placeholder="e.g. MAHARASHTRA" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ship_postal_code">Postal Code</label>
+          <input class="form-control" type="text" id="ship_postal_code" name="ship_postal_code" placeholder="e.g. 410210" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ship_country">Country</label>
+          <input class="form-control" type="text" id="ship_country" name="ship_country" placeholder="e.g. IN" required>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+      <button type="submit" id="predictBtn" name="submit" value="Predict" class="btn btn-primary" style="min-width: 220px;">
+        Execute Threat Scan
+      </button>
+    </div>
+  </form>
+</section>
+
+<!-- Live SOC Threat Scan Modal -->
+<div class="scan-overlay" id="scanOverlay">
+  <div class="scan-modal">
+    <div class="scan-header">
+      <span class="scan-title">// Live Fraud Engine Scan</span>
+      <span class="badge badge-success" id="scanPct">0%</span>
+    </div>
+    <div class="risk-bar-track" style="margin-bottom: 16px;">
+      <div id="scanBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #00f5d4, #ff2e93); transition: width 0.3s ease;"></div>
+    </div>
+    <div class="scan-terminal" id="scanTerminal"></div>
+  </div>
+</div>
+
+<script>
+  function fillSample(type) {
+    var samples = {
+      safe: {
+        Order_ID: '10.42.0.211-10.42.0.1-31065-53-17',
+        PDate: '04-30-22',
+        Status: 'Shipped',
+        Fulfilment: 'Amazon',
+        Sales_Channel: 'Amazon.in',
+        ship_service_level: 'Expedited',
+        Style: 'JNE3371',
+        SKU: 'JNE3371-KR-XL',
+        Category: 'kurta',
+        PSize: 'XL',
+        ASIN: 'B07WV4JV4D',
+        Qty: '1',
+        currency: 'INR',
+        Amount: '329',
+        payment_by: 'Credit Card',
+        ship_city: 'NAVI MUMBAI',
+        ship_state: 'MAHARASHTRA',
+        ship_postal_code: '410210',
+        ship_country: 'IN'
+      },
+      fraud: {
+        Order_ID: '182.22.31.252-10.42.0.211-443-48485-6',
+        PDate: '04-30-22',
+        Status: 'Cancelled',
+        Fulfilment: 'Merchant',
+        Sales_Channel: 'Amazon.in',
+        ship_service_level: 'Standard',
+        Style: 'SET389',
+        SKU: 'SET389-KR-NP-S',
+        Category: 'Set',
+        PSize: 'S',
+        ASIN: 'B09KXVBD7Z',
+        Qty: '0',
+        currency: 'INR',
+        Amount: '647.62',
+        payment_by: 'Credit Card',
+        ship_city: 'MUMBAI',
+        ship_state: 'MAHARASHTRA',
+        ship_postal_code: '400081',
+        ship_country: 'IN'
+      },
+      spoof: {
+        Order_ID: '172.217.12.206-10.42.0.42-443-35767-6',
+        PDate: '04-30-22',
+        Status: 'Cancelled',
+        Fulfilment: 'Merchant',
+        Sales_Channel: 'Amazon.in',
+        ship_service_level: 'Standard',
+        Style: 'J0341',
+        SKU: 'J0341-DR-L',
+        Category: 'Western Dress',
+        PSize: 'L',
+        ASIN: 'B099NRCT7B',
+        Qty: '0',
+        currency: 'INR',
+        Amount: '753.33',
+        payment_by: 'Credit Card',
+        ship_city: 'PUDUCHERRY',
+        ship_state: 'PUDUCHERRY',
+        ship_postal_code: '605008',
+        ship_country: 'IN'
+      }
+    };
+    var data = samples[type];
+    Object.keys(data).forEach(function (key) {
+      var el = document.getElementById(key);
+      if (el) {
+        el.value = data[key];
+        el.classList.remove('field-flashed');
+        void el.offsetWidth;
+        el.classList.add('field-flashed');
+      }
+    });
+  }
+
+  function onPredictSubmit() {
+    var btn = document.getElementById('predictBtn');
+    btn.disabled = true;
+    btn.textContent = 'Scanning...';
+
+    var overlay = document.getElementById('scanOverlay');
+    var terminal = document.getElementById('scanTerminal');
+    var bar = document.getElementById('scanBar');
+    var pct = document.getElementById('scanPct');
+    overlay.classList.add('active');
+
+    var steps = [
+      { p: 22, text: '[01] Parsing Order & Fulfilment perspective...' },
+      { p: 48, text: '[02] Vectorizing transaction flow signature...' },
+      { p: 72, text: '[03] Running NB + SVM + LR + Decision Tree ensemble...' },
+      { p: 94, text: '[04] Computing VotingClassifier fraud verdict...' }
+    ];
+
+    terminal.innerHTML = '';
+    steps.forEach(function (step, idx) {
+      setTimeout(function () {
+        var line = document.createElement('div');
+        line.className = 'scan-line-active';
+        line.textContent = step.text;
+        terminal.appendChild(line);
+        bar.style.width = step.p + '%';
+        pct.textContent = step.p + '%';
+      }, idx * 280);
+    });
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'SProvider/Header.html' %}
+{% block title %}Train & Test Results | Service Provider{% endblock %}
+{% block researchblock %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h1 class="card-title">Datasets Trained &amp; Tested Results</h1>
+      <p class="card-subtitle">Classification accuracy across machine learning models evaluated on Datasets.csv</p>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <a href="{% url 'likeschart' 'bar' %}" class="btn btn-secondary btn-sm">View Bar Chart</a>
+      <a href="{% url 'charts1' 'line' %}" class="btn btn-primary btn-sm">View Line / Pie Chart</a>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Model Type</th>
+          <th>Accuracy (%)</th>
+          <th>Visual Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for object in objs %}
+        <tr>
+          <td style="font-weight: 600;">{{ object.names }}</td>
+          <td><span class="badge badge-success">{{ object.ratio }}%</span></td>
+          <td>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: {{ object.ratio|floatformat:0 }}%;"></div>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 28px;">No training results available yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

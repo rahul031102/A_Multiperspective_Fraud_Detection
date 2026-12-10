@@ -1,0 +1,61 @@
+{% extends 'SProvider/Header.html' %}
+{% block title %}Accuracy Charts | Service Provider{% endblock %}
+{% block researchblock %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h1 class="card-title">Model Accuracy Results Chart</h1>
+      <p class="card-subtitle">Compare trained and tested model accuracy across algorithms</p>
+    </div>
+    <div class="pill-tabs">
+      <a href="{% url 'charts1' 'pie' %}" class="btn btn-sm {% if chart_type == 'pie' %}btn-primary{% else %}btn-secondary{% endif %}">Pie Chart</a>
+      <a href="{% url 'charts1' 'line' %}" class="btn btn-sm {% if chart_type == 'line' %}btn-primary{% else %}btn-secondary{% endif %}">Line Chart</a>
+      <a href="{% url 'charts1' 'spline' %}" class="btn btn-sm {% if chart_type == 'spline' %}btn-primary{% else %}btn-secondary{% endif %}">Spline Chart</a>
+    </div>
+  </div>
+
+  {% if form %}
+  <div id="chartContainer" class="chart-box"></div>
+  {% else %}
+  <div class="alert-box alert-info">
+    <span>No model accuracy data available yet. Run <strong>Train &amp; Test</strong> first to populate this chart.</span>
+    <a href="{% url 'train_model' %}" class="btn btn-primary btn-sm">Run Train &amp; Test</a>
+  </div>
+  {% endif %}
+</section>
+
+{% if form %}
+<script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+<script>
+window.onload = function () {
+  var chart = new CanvasJS.Chart("chartContainer", {
+    animationEnabled: true,
+    theme: "dark2",
+    backgroundColor: "transparent",
+    title: { text: "Model Accuracy Comparison" },
+    axisY: { suffix: "%", maximum: 105 },
+    data: [{
+      {% if chart_type == "line" %}
+        type: "line",
+      {% elif chart_type == "pie" %}
+        type: "pie",
+      {% elif chart_type == "spline" %}
+        type: "spline",
+      {% else %}
+        type: "column",
+      {% endif %}
+      startAngle: 240,
+      yValueFormatString: "##0.00\"%\"",
+      indexLabel: "{label} ({y})",
+      dataPoints: [
+        {% for o in form %}
+          { y: {{ o.dcount }}, label: "{{ o.names|escapejs }}" },
+        {% endfor %}
+      ]
+    }]
+  });
+  chart.render();
+};
+</script>
+{% endif %}
+{% endblock %}

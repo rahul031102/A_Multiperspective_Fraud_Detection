@@ -1,0 +1,67 @@
+{% extends 'RUser/Header.html' %}
+{% load static %}
+{% block title %}Home | Multi-Perspective Fraud Detection{% endblock %}
+{% block userblock %}
+<section class="card hero-card">
+  <div class="hero-banner">
+    <img src="{% static 'Banner.jpg' %}" alt="E-Commerce Fraud Detection Banner">
+    <div class="hero-overlay">
+      <span class="hero-eyebrow">// AUTHENTICATED SESSION &bull; WELCOME, {{ object.username|upper }}</span>
+      <h1 class="hero-title">Multi-Perspective E-Commerce Fraud Operations Console</h1>
+    </div>
+  </div>
+
+  <div class="hero-body">
+    <div>
+      <h2 style="margin-top:0; font-size:1.25rem; color: #f8fafc;">Ready to Analyze Transactions</h2>
+      <p style="color: #cbd5e1; margin-bottom: 0;">
+        You are signed in as <strong style="color: #00f5d4;">{{ object.username }}</strong>. Launch the Live Threat &amp; Fraud Detection Console
+        to scan multi-participant e-commerce orders across Order, Product, Payment, and Logistics perspectives.
+      </p>
+      <div class="hero-actions" style="margin-top: 22px;">
+        <a href="{% url 'Predict_Fraud_Detection_Type' %}" class="btn btn-primary">Launch Fraud Scanner</a>
+        <a href="{% url 'ViewYourProfile' %}" class="btn btn-secondary">View My Profile</a>
+      </div>
+    </div>
+    <div>
+      <div class="kpi-grid" style="grid-template-columns: 1fr; gap: 12px; margin-bottom: 0;">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Transactions Scanned</div>
+          <div class="kpi-value">{{ total_scans }}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Threats / Fraud Flagged</div>
+          <div class="kpi-value" style="color: #fb7185;">{{ fraud_scans }}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Verified Safe Orders</div>
+          <div class="kpi-value" style="color: #34d399;">{{ safe_scans }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature-grid">
+  <div class="feature-card">
+    <span class="feature-tag">Perspective 1</span>
+    <h3>Order &amp; Fulfilment</h3>
+    <p>Monitors order status, merchant vs. platform fulfilment, and sales channel patterns.</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-tag">Perspective 2</span>
+    <h3>Product &amp; Quantity</h3>
+    <p>Tracks style, SKU, category, ASIN, and order quantity anomalies across transactions.</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-tag">Perspective 3</span>
+    <h3>Payment &amp; Logistics</h3>
+    <p>Evaluates payment method, transaction amount, currency, and shipping destination.</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-tag">ML Ensemble</span>
+    <h3>Multi-Model Classification</h3>
+    <p>Combines Naive Bayes, SVM, Logistic Regression, and Decision Tree via VotingClassifier.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'SProvider/Header.html' %}
+{% block title %}Fraud Predictions | Service Provider{% endblock %}
+{% block researchblock %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h1 class="card-title">E-Commerce Transaction Fraud Predictions</h1>
+      <p class="card-subtitle">Inspect all predicted transactions, filter by status, or export to Excel.</p>
+    </div>
+    <a href="{% url 'Download_Trained_DataSets' %}" class="btn btn-primary btn-sm">Download Excel (.xls)</a>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Predictions</div>
+      <div class="kpi-value" id="kpiTotal">0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Fraud Found</div>
+      <div class="kpi-value" id="kpiFraud" style="color: var(--danger);">0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">No Fraud (Safe)</div>
+      <div class="kpi-value" id="kpiSafe" style="color: var(--success);">0</div>
+    </div>
+  </div>
+
+  <div class="table-toolbar">
+    <input type="text" id="txSearch" class="form-control table-search" placeholder="Search Order ID, city, payment, SKU..." onkeyup="filterTxTable()">
+    <div class="pill-tabs">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="setStatusFilter('all')">All</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="setStatusFilter('fraud')">Fraud Found</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="setStatusFilter('safe')">No Fraud</button>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table" id="txTable">
+      <thead>
+        <tr>
+          <th>Prediction</th>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Fulfilment</th>
+          <th>Sales Channel</th>
+          <th>Service Level</th>
+          <th>Style</th>
+          <th>SKU</th>
+          <th>Category</th>
+          <th>Size</th>
+          <th>ASIN</th>
+          <th>Qty</th>
+          <th>Currency</th>
+          <th>Amount</th>
+          <th>Payment By</th>
+          <th>City</th>
+          <th>State</th>
+          <th>Postal Code</th>
+          <th>Country</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for object in list_objects %}
+        <tr data-status="{% if 'No Fraud' in object.Prediction %}safe{% else %}fraud{% endif %}">
+          <td>
+            <span class="badge {% if 'No Fraud' in object.Prediction %}badge-success{% else %}badge-danger{% endif %}">
+              {{ object.Prediction }}
+            </span>
+          </td>
+          <td>{{ object.Order_ID }}</td>
+          <td>{{ object.PDate }}</td>
+          <td>{{ object.Status }}</td>
+          <td>{{ object.Fulfilment }}</td>
+          <td>{{ object.Sales_Channel }}</td>
+          <td>{{ object.ship_service_level }}</td>
+          <td>{{ object.Style }}</td>
+          <td>{{ object.SKU }}</td>
+          <td>{{ object.Category }}</td>
+          <td>{{ object.PSize }}</td>
+          <td>{{ object.ASIN }}</td>
+          <td>{{ object.Qty }}</td>
+          <td>{{ object.currency }}</td>
+          <td>{{ object.Amount }}</td>
+          <td>{{ object.payment_by }}</td>
+          <td>{{ object.ship_city }}</td>
+          <td>{{ object.ship_state }}</td>
+          <td>{{ object.ship_postal_code }}</td>
+          <td>{{ object.ship_country }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="20" style="text-align: center; color: var(--text-muted); padding: 28px;">No predicted transactions found yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  var currentStatusFilter = 'all';
+  function updateKpis() {
+    var allRows = document.querySelectorAll('#txTable tbody tr[data-status]');
+    var fraudCount = document.querySelectorAll('#txTable tbody tr[data-status="fraud"]').length;
+    var safeCount = document.querySelectorAll('#txTable tbody tr[data-status="safe"]').length;
+    document.getElementById('kpiTotal').textContent = allRows.length;
+    document.getElementById('kpiFraud').textContent = fraudCount;
+    document.getElementById('kpiSafe').textContent = safeCount;
+  }
+  updateKpis();
+  function setStatusFilter(status) {
+    currentStatusFilter = status;
+    filterTxTable();
+  }
+  function filterTxTable() {
+    var query = document.getElementById('txSearch').value.toLowerCase();
+    var rows = document.querySelectorAll('#txTable tbody tr[data-status]');
+    rows.forEach(function (row) {
+      var matchesStatus = currentStatusFilter === 'all' || row.getAttribute('data-status') === currentStatusFilter;
+      var matchesQuery = row.textContent.toLowerCase().indexOf(query) !== -1;
+      row.style.display = (matchesStatus && matchesQuery) ? '' : 'none';
+    });
+  }
+</script>
+{% endblock %}

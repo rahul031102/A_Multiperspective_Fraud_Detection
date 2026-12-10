@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Service Provider | Fraud Detection{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'app.css' %}?v=neon2">
+</head>
+<body class="app-body">
+  <nav class="app-navbar">
+    <div class="app-navbar-inner">
+      <a href="{% url 'View_Remote_Users' %}" class="app-brand">
+        <span class="app-brand-badge">SP</span>
+        <span>Service Provider Portal</span>
+      </a>
+      <div class="app-nav-links">
+        <a href="{% url 'train_model' %}" class="{% if request.resolver_match.url_name == 'train_model' %}active{% endif %}">Train &amp; Test</a>
+        <a href="{% url 'likeschart' 'bar' %}" class="{% if request.resolver_match.url_name == 'likeschart' %}active{% endif %}">Accuracy Bar</a>
+        <a href="{% url 'charts1' 'line' %}" class="{% if request.resolver_match.url_name == 'charts1' %}active{% endif %}">Accuracy Charts</a>
+        <a href="{% url 'View_Fraud_Detection_Status' %}" class="{% if request.resolver_match.url_name == 'View_Fraud_Detection_Status' %}active{% endif %}">Predictions</a>
+        <a href="{% url 'View_Fraud_Detection_Ratio' %}" class="{% if request.resolver_match.url_name == 'View_Fraud_Detection_Ratio' %}active{% endif %}">Fraud Ratio</a>
+        <a href="{% url 'charts' 'line' %}" class="{% if request.resolver_match.url_name == 'charts' %}active{% endif %}">Ratio Charts</a>
+        <a href="{% url 'Download_Trained_DataSets' %}">Download XLS</a>
+        <a href="{% url 'View_Remote_Users' %}" class="{% if request.resolver_match.url_name == 'View_Remote_Users' %}active{% endif %}">Remote Users</a>
+        <a href="{% url 'index' %}" class="nav-logout">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    {% block researchblock %}{% endblock %}
+  </main>
+
+  <footer class="app-footer">
+    Multi-Perspective Fraud Detection Method for Multi-Participant E-Commerce Transactions
+  </footer>
+</body>
+</html>

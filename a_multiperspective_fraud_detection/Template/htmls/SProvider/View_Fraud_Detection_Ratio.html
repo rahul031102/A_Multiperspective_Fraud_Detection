@@ -1,0 +1,49 @@
+{% extends 'SProvider/Header.html' %}
+{% block title %}Fraud Detection Ratio | Service Provider{% endblock %}
+{% block researchblock %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h1 class="card-title">Fraud Detection Status Ratio</h1>
+      <p class="card-subtitle">Percentage breakdown of predicted fraudulent vs. legitimate transactions</p>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <a href="{% url 'charts' 'pie' %}" class="btn btn-secondary btn-sm">Pie Chart</a>
+      <a href="{% url 'charts' 'line' %}" class="btn btn-primary btn-sm">Line Chart</a>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Fraud Status</th>
+          <th>Ratio (%)</th>
+          <th>Distribution</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for object in objs %}
+        <tr>
+          <td>
+            <span class="badge {% if 'No Fraud' in object.names %}badge-success{% else %}badge-danger{% endif %}">
+              {{ object.names }}
+            </span>
+          </td>
+          <td style="font-weight: 700;">{{ object.ratio }}%</td>
+          <td>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: {{ object.ratio|floatformat:0 }}%;"></div>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 28px;">No ratio data available yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

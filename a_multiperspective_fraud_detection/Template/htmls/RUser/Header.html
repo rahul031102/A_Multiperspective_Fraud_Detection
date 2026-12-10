@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Remote User | Fraud Detection{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'app.css' %}?v=neon5">
+</head>
+<body class="app-body neon-home">
+  <nav class="app-navbar">
+    <div class="app-navbar-inner">
+      <a href="{% url 'user_home' %}" class="app-brand">
+        <span class="app-brand-badge">FD</span>
+        <span>Multi-Perspective Fraud Detection</span>
+      </a>
+      <div class="app-nav-links">
+        <a href="{% url 'user_home' %}" class="{% if request.resolver_match.url_name == 'user_home' %}active{% endif %}">Home</a>
+        <a href="{% url 'Predict_Fraud_Detection_Type' %}" class="{% if request.resolver_match.url_name == 'Predict_Fraud_Detection_Type' %}active{% endif %}">Predict Fraud</a>
+        <a href="{% url 'ViewYourProfile' %}" class="{% if request.resolver_match.url_name == 'ViewYourProfile' %}active{% endif %}">My Profile</a>
+        <a href="{% url 'index' %}" class="nav-logout">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    {% block userblock %}{% endblock %}
+  </main>
+
+  <footer class="app-footer">
+    Multi-Perspective Fraud Detection Method for Multi-Participant E-Commerce Transactions
+  </footer>
+</body>
+</html>
